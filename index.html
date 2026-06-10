@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>情侣点菜助手 - 一起做饭的甜蜜时光</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Dancing+Script:wght@400;500;600&display=swap">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 顶部标题 -->
+        <header class="app-header">
+            <div class="header-content">
+                <h1><i class="fas fa-heart"></i> 情侣点菜助手</h1>
+                <p class="subtitle">一起做饭的甜蜜时光</p>
+            </div>
+        </header>
+
+        <!-- 主内容区 -->
+        <main class="main-content">
+            <!-- 菜单库页面 -->
+            <section id="menu-library" class="page active">
+                <div class="page-header">
+                    <h2><i class="fas fa-utensils"></i> 菜单库</h2>
+                    <button class="add-btn" id="add-dish-btn">
+                        <i class="fas fa-plus"></i> 添加菜品
+                    </button>
+                </div>
+
+                <!-- 搜索和筛选 -->
+                <div class="filters">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="search-input" placeholder="搜索菜名或食材...">
+                    </div>
+                    <div class="category-filter">
+                        <select id="category-filter">
+                            <option value="">全部分类</option>
+                            <option value="快手菜">快手菜</option>
+                            <option value="大菜">大菜</option>
+                            <option value="减脂">减脂</option>
+                            <option value="汤品">汤品</option>
+                            <option value="凉菜">凉菜</option>
+                            <option value="主食">主食</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- 菜品列表 -->
+                <div class="dishes-grid" id="dishes-list">
+                    <!-- 菜品卡片会通过JS动态生成 -->
+                </div>
+
+                <!-- 空状态 -->
+                <div class="empty-state" id="empty-state">
+                    <i class="fas fa-utensil-spoon"></i>
+                    <h3>还没有菜品呢</h3>
+                    <p>点击"添加菜品"按钮，记录你们的第一道菜吧！</p>
+                </div>
+            </section>
+
+            <!-- 随机抽取页面 -->
+            <section id="random-pick" class="page">
+                <div class="page-header">
+                    <h2><i class="fas fa-random"></i> 随机抽取</h2>
+                    <p class="page-subtitle">今天吃什么？让转盘来决定吧！</p>
+                </div>
+
+                <div class="random-container">
+                    <!-- 筛选选项 -->
+                    <div class="random-filters">
+                        <h3><i class="fas fa-filter"></i> 筛选分类</h3>
+                        <div class="category-tags" id="random-categories">
+                            <label class="tag-checkbox">
+                                <input type="checkbox" value="快手菜" checked>
+                                <span>快手菜</span>
+                            </label>
+                            <label class="tag-checkbox">
+                                <input type="checkbox" value="大菜" checked>
+                                <span>大菜</span>
+                            </label>
+                            <label class="tag-checkbox">
+                                <input type="checkbox" value="减脂" checked>
+                                <span>减脂</span>
+                            </label>
+                            <label class="tag-checkbox">
+                                <input type="checkbox" value="汤品" checked>
+                                <span>汤品</span>
+                            </label>
+                            <label class="tag-checkbox">
+                                <input type="checkbox" value="凉菜" checked>
+                                <span>凉菜</span>
+                            </label>
+                            <label class="tag-checkbox">
+                                <input type="checkbox" value="主食" checked>
+                                <span>主食</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 转盘区域 -->
+                    <div class="wheel-container">
+                        <div class="wheel" id="wheel">
+                            <div class="wheel-inner">
+                                <div class="wheel-center">
+                                    <i class="fas fa-utensils"></i>
+                                </div>
+                                <div class="wheel-pointer">
+                                    <i class="fas fa-arrow-down"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="spin-btn" id="spin-btn">
+                            <i class="fas fa-play"></i> 开始抽取
+                        </button>
+                    </div>
+
+                    <!-- 抽取结果 -->
+                    <div class="result-container" id="result-container">
+                        <div class="result-card">
+                            <h3><i class="fas fa-trophy"></i> 今日推荐</h3>
+                            <div class="result-content">
+                                <p>点击"开始抽取"按钮，看看今天吃什么吧！</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 本周排期页面 -->
+            <section id="weekly-schedule" class="page">
+                <div class="page-header">
+                    <h2><i class="fas fa-calendar-alt"></i> 本周排期</h2>
+                    <p class="page-subtitle">安排好一周的美食计划</p>
+                </div>
+
+                <div class="week-grid" id="week-grid">
+                    <!-- 周一到周日的格子会通过JS动态生成 -->
+                </div>
+
+                <div class="schedule-actions">
+                    <button class="action-btn" id="clear-schedule-btn">
+                        <i class="fas fa-trash-alt"></i> 清空本周排期
+                    </button>
+                </div>
+            </section>
+
+            <!-- 采购清单页面 -->
+            <section id="shopping-list" class="page">
+                <div class="page-header">
+                    <h2><i class="fas fa-shopping-cart"></i> 采购清单</h2>
+                    <p class="page-subtitle">根据排期自动生成的购物清单</p>
+                </div>
+
+                <div class="shopping-actions">
+                    <button class="action-btn" id="generate-list-btn">
+                        <i class="fas fa-sync-alt"></i> 生成采购清单
+                    </button>
+                    <button class="action-btn secondary" id="clear-list-btn">
+                        <i class="fas fa-trash-alt"></i> 清空清单
+                    </button>
+                </div>
+
+                <div class="shopping-sections">
+                    <!-- 蔬菜清单 -->
+                    <div class="shopping-section">
+                        <h3><i class="fas fa-carrot"></i> 蔬菜清单</h3>
+                        <div class="items-list" id="vegetables-list">
+                            <!-- 蔬菜项目会通过JS动态生成 -->
+                        </div>
+                    </div>
+
+                    <!-- 调料清单 -->
+                    <div class="shopping-section">
+                        <h3><i class="fas fa-mortar-pestle"></i> 调料清单</h3>
+                        <div class="items-list" id="seasonings-list">
+                            <!-- 调料项目会通过JS动态生成 -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="empty-state" id="shopping-empty">
+                    <i class="fas fa-shopping-basket"></i>
+                    <h3>还没有采购清单</h3>
+                    <p>先在"本周排期"中安排好菜品，然后点击"生成采购清单"按钮</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- 底部导航 -->
+        <nav class="bottom-nav">
+            <button class="nav-btn active" data-page="menu-library">
+                <i class="fas fa-utensils"></i>
+                <span>菜单库</span>
+            </button>
+            <button class="nav-btn" data-page="random-pick">
+                <i class="fas fa-random"></i>
+                <span>随机抽取</span>
+            </button>
+            <button class="nav-btn" data-page="weekly-schedule">
+                <i class="fas fa-calendar-alt"></i>
+                <span>本周排期</span>
+            </button>
+            <button class="nav-btn" data-page="shopping-list">
+                <i class="fas fa-shopping-cart"></i>
+                <span>采购清单</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- 菜品详情模态框 -->
+    <div class="modal-overlay" id="detail-modal">
+        <div class="modal-content">
+            <button class="modal-close" id="close-detail-modal">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-body" id="detail-content">
+                <!-- 详情内容会通过JS动态生成 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 添加/编辑菜品模态框 -->
+    <div class="modal-overlay" id="dish-form-modal">
+        <div class="modal-content">
+            <button class="modal-close" id="close-dish-form-modal">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-body">
+                <h2 id="form-title">添加新菜品</h2>
+                <form id="dish-form">
+                    <div class="form-group">
+                        <label for="dish-name"><i class="fas fa-utensils"></i> 菜名</label>
+                        <input type="text" id="dish-name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dish-category"><i class="fas fa-tag"></i> 分类</label>
+                        <select id="dish-category" required>
+                            <option value="快手菜">快手菜</option>
+                            <option value="大菜">大菜</option>
+                            <option value="减脂">减脂</option>
+                            <option value="汤品">汤品</option>
+                            <option value="凉菜">凉菜</option>
+                            <option value="主食">主食</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fas fa-camera"></i> 菜品图片</label>
+                        <div class="image-upload-area" id="image-upload-area">
+                            <input type="file" id="dish-image-input" accept="image/*" style="display:none;">
+                            <div class="image-upload-placeholder" id="image-upload-placeholder">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <p>点击或拖拽上传菜品图片</p>
+                                <span>支持 JPG、PNG，最大 5MB</span>
+                            </div>
+                            <div class="image-preview" id="image-preview" style="display:none;">
+                                <img id="image-preview-img" src="" alt="菜品预览">
+                                <button type="button" class="image-replace-btn" id="image-replace-btn">
+                                    <i class="fas fa-sync-alt"></i> 更换图片
+                                </button>
+                                <button type="button" class="image-remove-btn" id="image-remove-btn">
+                                    <i class="fas fa-trash-alt"></i> 删除图片
+                                </button>
+                            </div>
+                        </div>
+                        <p class="form-hint">上传菜品照片，让菜单更诱人</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fas fa-carrot"></i> 所需蔬菜</label>
+                        <div class="tags-input" id="vegetables-input">
+                            <div class="tags-container" id="vegetables-tags">
+                                <!-- 已添加的蔬菜标签会显示在这里 -->
+                            </div>
+                            <input type="text" class="tag-input" id="vegetable-input" placeholder="输入蔬菜后按回车添加">
+                        </div>
+                        <p class="form-hint">按回车添加多个蔬菜</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fas fa-mortar-pestle"></i> 所需调料</label>
+                        <div class="tags-input" id="seasonings-input">
+                            <div class="tags-container" id="seasonings-tags">
+                                <!-- 已添加的调料标签会显示在这里 -->
+                            </div>
+                            <input type="text" class="tag-input" id="seasoning-input" placeholder="输入调料后按回车添加">
+                        </div>
+                        <p class="form-hint">按回车添加多个调料</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dish-pairing"><i class="fas fa-handshake"></i> 搭配建议</label>
+                        <textarea id="dish-pairing" rows="3" placeholder="例如：搭配米饭更美味..."></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group half">
+                            <label for="dish-difficulty"><i class="fas fa-signal"></i> 难度</label>
+                            <select id="dish-difficulty" required>
+                                <option value="简单">简单</option>
+                                <option value="中等">中等</option>
+                                <option value="困难">困难</option>
+                            </select>
+                        </div>
+                        <div class="form-group half">
+                            <label for="dish-time"><i class="fas fa-clock"></i> 耗时（分钟）</label>
+                            <input type="number" id="dish-time" min="5" max="180" required>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="cancel-btn" id="cancel-dish-form">取消</button>
+                        <button type="submit" class="submit-btn">保存菜品</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- 选择菜品模态框（用于排期） -->
+    <div class="modal-overlay" id="select-dish-modal">
+        <div class="modal-content">
+            <button class="modal-close" id="close-select-dish-modal">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-body">
+                <h2>选择菜品</h2>
+                <div class="dishes-select-list" id="dishes-select-list">
+                    <!-- 选择列表会通过JS动态生成 -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
